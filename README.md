@@ -7,7 +7,7 @@ Anthropic declined your card, or your country isn't on its [supported countries 
 ## Short answer
 
 - **First, rule out the fixable causes** below: billing address, 3-D Secure, international payments switched off.
-- **If your card or country simply isn't accepted**, top up [TeamoRouter](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_claude-api-card-declined) with crypto from any exchange app or wallet ($5 minimum), and point Claude Code or the Anthropic SDK at `https://api.teamorouter.com`.
+- **If your card or country simply isn't accepted**, top up [TeamoRouter](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_claude-api-card-declined) with crypto (USDT, USDC or ETH) from any exchange app or wallet with 0% top-up fee, and point Claude Code or the Anthropic SDK at `https://api.teamorouter.com`.
 - **Claude runs on the native Anthropic Messages API** (`/v1/messages`), so your code stays the same apart from the base URL and the key.
 
 ## Why cards get declined
@@ -30,15 +30,8 @@ Worth trying before anything else:
 
 ## Pay with crypto instead
 
-1. Sign up at [teamorouter.com](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_claude-api-card-declined), open the top-up dialog, choose an amount ($5 minimum) and click **Pay with crypto**.
-2. On the checkout page pick the coin, then the network. Which networks appear depends on the amount:
-
-   | Amount | Coins and networks |
-   |---|---|
-   | From $5 | USDT (BEP20), USDC (BEP20), ETH |
-   | From $10 | also USDC on Base and USDT on Ethereum (ERC20) |
-   | From $30 | also USDT on TRON (TRC20) |
-
+1. Sign up at [teamorouter.com](https://teamorouter.com/?utm_source=github&utm_medium=readme&utm_campaign=b6_claude-api-card-declined), open the top-up dialog, choose your top-up amount and click **Pay with crypto**.
+2. On the checkout page pick the coin (USDT, USDC or ETH), then the network shown for your order amount (smaller orders settle on BEP20; orders of $15+ also unlock TRC20, ERC20 and Base).
 3. Within 60 minutes, send at least the amount shown, on that same network, to the address on the page, from Binance, OKX, Bybit or any wallet. The balance is credited after confirmation; no browser extension needed, and it works on a phone.
 
 Binance charges about 0.01 USDT to withdraw on BEP20 and about 1.5 USDT on TRC20, so BEP20 is the cheap route for small amounts. Crypto top-ups are non-refundable. Cards are accepted too, if you have one that works.
@@ -52,7 +45,7 @@ Full walkthrough with error fixes: [How to pay for the Claude API with USDT](htt
 ```bash
 export ANTHROPIC_BASE_URL=https://api.teamorouter.com
 export ANTHROPIC_AUTH_TOKEN="sk-teamo-xxxxxx"
-export ANTHROPIC_MODEL=claude-opus-5-5
+export ANTHROPIC_MODEL=claude-opus-5-6
 claude
 ```
 
@@ -69,7 +62,7 @@ client = Anthropic(
 )
 
 msg = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -83,21 +76,22 @@ curl https://api.teamorouter.com/v1/messages \
   -H "x-api-key: sk-teamo-xxxxxx" \
   -H "anthropic-version: 2023-06-01" \
   -H "content-type: application/json" \
-  -d '{"model":"claude-sonnet-5-5","max_tokens":256,"messages":[{"role":"user","content":"Hello"}]}'
+  -d '{"model":"claude-sonnet-5-6","max_tokens":256,"messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-Prompt caching (`cache_control`) works on the same endpoint. The same key also calls GPT, Gemini, DeepSeek and 60+ other models through the OpenAI-compatible `/v1/chat/completions`.
+Prompt caching (`cache_control`) works on the same endpoint. The same key also calls GPT, Gemini, DeepSeek and 100+ other models through the OpenAI-compatible `/v1/chat/completions`.
 
-## Prices
+## Official list prices & live TeamoRouter rates
 
-Per million tokens, input / output, from the [models page](https://teamorouter.com/models?utm_source=github&utm_medium=readme&utm_campaign=b6_claude-api-card-declined) on 2026-10-22 (they can change):
+Anthropic official list prices per 1M tokens (input / output / cache read):
 
-| Model | ID | TeamoRouter | Anthropic list price |
-|---|---|---|---|
-| Claude Opus 5.5 | `claude-opus-5-5` | $1.108 / $5.54 | $4 / $20 |
-| Claude Sonnet 5.5 | `claude-sonnet-5-5` | $0.55 / $2.75 | $2 / $10 |
+| Model | ID | Anthropic list price | Cache read | Context |
+|---|---|---|---|---|
+| Claude Opus 5.6 | `claude-opus-5-6` | $4.00 / $20.00 | $0.20 | 1M |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | $2.00 / $10.00 | $0.10 | 1M |
+| Claude Fable 5.2 | `claude-fable-5-2` | $8.00 / $40.00 | $0.20 | 1M |
 
-No subscription; you pay per token from your balance.
+TeamoRouter routes across official and authorized cloud upstreams below list price, with 0% top-up fee and non-expiring credits. Live per-model rates are generated on the [official facts & live pricing page](https://teamorouter.com/facts?utm_source=github&utm_medium=readme&utm_campaign=b6_claude-api-card-declined).
 
 ## FAQ
 
